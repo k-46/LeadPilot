@@ -1,6 +1,6 @@
 # LeadPilot
 
-> **AI-Powered Lead Management System**
+> **AI-Powered Lead Management & Conversion Prediction System**
 
 **Status:** 🟡 Planning & Architecture Complete | Development Starting
 
@@ -8,196 +8,111 @@
 
 ## Overview
 
-LeadPilot is an AI-powered lead management platform designed to help sales teams efficiently manage and prioritize customer leads.
+LeadPilot is an AI-powered lead management platform designed to help sales teams manage, qualify, and prioritize customer leads.
 
-The platform enables users to upload raw lead data either manually or through CSV files. AI services analyze each lead, classify it based on its potential, and update the lead information with AI-generated insights. Sales teams can then prioritize high-quality leads while still having access to the complete lead database.
+Users can add leads manually or upload lead data in bulk. LeadPilot analyzes the available lead information using two complementary approaches:
 
-The project is being built using the MERN stack with additional Python services for AI processing and workflow automation.
+* **GenAI Lead Classification** — analyzes individual lead information and classifies leads as **Hot, Warm, or Cold**, along with an explanation for the classification.
+* **ML Conversion Prediction** — learns from historical lead data and predicts the **probability of conversion** for new leads.
+
+By combining AI-based lead classification with data-driven conversion prediction, LeadPilot helps sales teams identify which leads require attention and prioritize their follow-up efforts.
 
 ---
 
 ## Problem Statement
 
-Sales teams receive leads from multiple sources such as advertisements, websites, spreadsheets, and manual entries. Manually reviewing every lead is inefficient and often delays follow-ups.
+Sales teams receive leads from multiple sources such as advertisements, websites, spreadsheets, and manual entries. Reviewing and prioritizing every lead manually can be time-consuming and may result in promising leads being overlooked.
 
-LeadPilot aims to automate lead qualification, helping sales teams identify promising leads faster while reducing manual effort.
+LeadPilot aims to automate parts of this process by analyzing lead information, identifying lead temperature, and estimating conversion probability.
 
 ---
 
-## Proposed Features
+## Core Features
 
 ### Lead Management
 
 * Manual lead entry
-* Bulk CSV upload
-* Lead CRUD operations
+* Bulk lead upload
+* Lead creation, editing, and deletion
 * Search and filtering
 * Lead status management
+* Lead activity tracking
 
-### AI Lead Qualification
+### AI & ML Lead Intelligence
 
-* AI-powered lead analysis
-* Automatic categorization:
+#### GenAI Lead Classification
 
-  * Hot
-  * Warm
-  * Cold
-* AI-generated reasoning for every classification
+* Analyze individual lead information
+* Classify leads as **Hot, Warm, or Cold**
+* Generate an explanation for the classification
+
+#### ML Conversion Prediction
+
+* Learn from historical lead data
+* Identify patterns associated with successful conversions
+* Predict the conversion probability of new leads
+* Provide a probability score for lead prioritization
 
 ### Sales Dashboard
 
-* View all leads
-* View AI-qualified leads
-* Dashboard statistics
+* View and manage all leads
+* View lead temperature
+* View conversion probability
 * Search and filter leads
-* Lead activity tracking
+* Prioritize leads based on available insights
+* View AI-generated reasoning
+* View lead activity and status
 
-### Workflow Automation
+### Automated Workflow
 
-* Automatic AI processing after lead creation
-* Automated lead qualification pipeline
-* CRM-ready workflow
-* System logging
-
-### Future Enhancements
-
-* Voice AI integration
-* CRM integrations (Salesforce, HubSpot, etc.)
-* Notifications
-* Webhooks
-* Analytics dashboard
-* Docker deployment
-* Background workers
+* Automatically analyze newly created leads
+* Run lead classification and conversion prediction
+* Store generated insights with the lead
+* Maintain processing and system logs
 
 ---
 
-## Proposed Workflow
+## How LeadPilot Works
 
 ```text
-Manual Entry / CSV Upload
-            │
-            ▼
-      Express Backend
-            │
-            ▼
-        MongoDB
-            │
-            ▼
-    Python AI Service
-            │
-            ▼
- AI Lead Qualification
-            │
-            ▼
- Update Lead Information
-            │
-            ▼
-      Sales Dashboard
+             Lead Data
+                 │
+        ┌────────┴────────┐
+        │                 │
+        ▼                 ▼
+      GenAI               ML Model
+        │                 │
+        ▼                 ▼
+ Hot / Warm / Cold   Conversion Probability
+        │                 │
+        └────────┬────────┘
+                 ▼
+          Lead Intelligence
+                 │
+                 ▼
+          Sales Dashboard
+                 │
+                 ▼
+         Lead Prioritization
 ```
 
----
+The two approaches serve different purposes:
 
-## Planned Tech Stack
+**GenAI:**
+"What does this lead look like based on the information available?"
 
-### Frontend
+**ML:**
+"Based on historical outcomes, how likely is this lead to convert?"
 
-* React
-* Tailwind CSS
-* React Router
-* Axios
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* MongoDB
-* Mongoose
-
-### AI & Automation
-
-* Python
-* FastAPI
-* Gemini / OpenAI API
-
----
-
-## Planned Project Structure
-
-```text
-LeadPilot/
-
-├── frontend/
-│
-├── backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   ├── services/
-│   ├── utils/
-│   └── logs/
-│
-├── python-service/
-│
-├── docs/
-│
-└── README.md
-```
-
----
-
-## Development Roadmap
-
-### Phase 1
-
-* Project setup
-* MERN application structure
-* MongoDB integration
-* Lead CRUD APIs
-
-### Phase 2
-
-* CSV upload
-* Dashboard
-* Search & filtering
-
-### Phase 3
-
-* Python AI service
-* AI lead qualification
-* Automated workflow
-
-### Phase 4
-
-* CRM workflow
-* Logging system
-* Voice AI integration
+Together, these insights provide sales teams with both a qualitative assessment and a data-driven prediction.
 
 ---
 
 ## Project Goals
 
-* Build an enterprise-style lead management platform.
-* Learn AI integration within web applications.
-* Implement workflow automation using Python services.
-* Explore enterprise software architecture.
-* Gain practical experience with AI-powered business applications.
-
----
-
-## Current Status
-
-* ✅ Project concept finalized
-* ✅ System architecture designed
-* ✅ Workflow documented
-* ✅ Technology stack selected
-* ⏳ Development in progress
-
----
-
-## License
-
-This project is being developed for learning, experimentation, and portfolio purposes.
+* Build a realistic AI-powered lead management platform.
+* Automate parts of the lead qualification process.
+* Combine GenAI analysis with machine learning predictions.
+* Use historical business data to support sales decisions.
+* Build an automated workflow for processing and prioritizing leads.
+* Gain practical experience building AI-powered business applications.
